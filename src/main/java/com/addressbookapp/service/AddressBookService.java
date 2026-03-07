@@ -10,23 +10,23 @@ import org.springframework.stereotype.Service;
 @Service
 public class AddressBookService {
 
-    private final List<Contact> contacts = new ArrayList<>();
+    private final List<Contact> contactList = new ArrayList<>();
     
     
     public List<Contact> getContactList() {
-        return Collections.unmodifiableList(contacts);
+        return Collections.unmodifiableList(contactList);
     }
     
     
     
     public Contact addContact(Contact contact) {
-        contacts.add(contact);
+        contactList.add(contact);
         return contact;
     }
     
     public boolean editContacts(String firstName, Contact updatedContact) {
 
-        for (Contact contact : contacts) {
+        for (Contact contact : contactList) {
 
             if (contact.getFirstName().equalsIgnoreCase(firstName)) {
                 contact.setAddress(updatedContact.getAddress());
@@ -39,5 +39,13 @@ public class AddressBookService {
             }
         }
         return false;
+    }
+    
+    
+    
+    public boolean deleteContacts(String firstName) {
+
+        return contactList.removeIf(contact ->
+                contact.getFirstName().equalsIgnoreCase(firstName));
     }
 }

@@ -1,4 +1,3 @@
-
 package com.addressbookapp.controller;
 
 import java.util.List;
@@ -7,6 +6,7 @@ import java.util.Map;
 import com.addressbookapp.model.Contact;
 import com.addressbookapp.service.AddressBookService;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -43,6 +43,14 @@ public class AddressBookController {
         boolean updated = addressBookService.editContacts(firstName, updatedContact);
         return updated
                 ? Map.of("message", "Contact updated successfully")
+                : Map.of("message", "Contact not found");
+    }
+
+    @DeleteMapping("/{firstName}")
+    public Map<String, String> deleteContact(@PathVariable String firstName) {
+        boolean deleted = addressBookService.deleteContacts(firstName);
+        return deleted
+                ? Map.of("message", "Contact deleted successfully")
                 : Map.of("message", "Contact not found");
     }
 }

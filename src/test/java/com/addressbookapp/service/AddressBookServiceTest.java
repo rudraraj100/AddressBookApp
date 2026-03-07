@@ -16,13 +16,12 @@ class AddressBookServiceTest {
         addressBookService = new AddressBookService();
     }
 
-    
     @Test
     void givenContactDetails_whenCreated_shouldHaveCorrectValues() {
 
         Contact contact = new Contact(
-                "Rudra",
-                "Raj",
+                "Rudresh",
+                "Sharma",
                 "Street 1",
                 "Indore",
                 "MP",
@@ -31,12 +30,12 @@ class AddressBookServiceTest {
                 "rudresh@gmail.com"
         );
 
-        assertEquals("Rudra", contact.getFirstName());
+        assertEquals("Rudresh", contact.getFirstName());
         assertEquals("Indore", contact.getCity());
         assertEquals("MP", contact.getState());
     }
 
-    
+ 
     @Test
     void givenContact_whenAdded_shouldIncreaseListSize() {
 
@@ -58,9 +57,6 @@ class AddressBookServiceTest {
                 addressBookService.getContactList().get(0).getFirstName());
     }
 
-    // =========================
-    // UC3 - Edit Existing Contact
-    // =========================
     @Test
     void givenExistingContact_whenEdited_shouldUpdateDetails() {
 
@@ -100,7 +96,6 @@ class AddressBookServiceTest {
         assertEquals("newravi@gmail.com", updatedContact.getEmail());
     }
 
-  
     @Test
     void givenNonExistingContact_whenEditAttempted_shouldNotChangeList() {
 
@@ -135,5 +130,37 @@ class AddressBookServiceTest {
         assertEquals(1, addressBookService.getContactList().size());
         assertEquals("Test",
                 addressBookService.getContactList().get(0).getFirstName());
+    }
+    
+
+    
+    @Test
+    void givenExistingContact_whenDeleted_shouldRemoveFromList() {
+
+        Contact contact = new Contact(
+                "Ravi",
+                "Kumar",
+                "Address",
+                "City",
+                "State",
+                "123456",
+                "9999999999",
+                "ravi@gmail.com"
+        );
+
+        addressBookService.addContact(contact);
+
+        boolean deleted = addressBookService.deleteContacts("Ravi");
+
+        assertTrue(deleted);
+        assertEquals(0, addressBookService.getContactList().size());
+    }
+
+    @Test
+    void givenNonExistingContact_whenDeleteAttempted_shouldReturnFalse() {
+
+        boolean deleted = addressBookService.deleteContacts("Unknown");
+
+        assertFalse(deleted);
     }
 }
