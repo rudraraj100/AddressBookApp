@@ -6,9 +6,16 @@ import java.util.Collections;
 import java.util.List;
 
 import com.addressbookapp.model.Contact;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import org.springframework.stereotype.Service;
 
 @Service
+@Data
+
 public class AddressBookService {
 
     private final List<Contact> contacts = new ArrayList<>();

@@ -33,4 +33,24 @@ class AddressBookServiceTest {
         assertEquals("MP", contact.getState());
     }
     
+    @Test
+    void testAddContact() {
+
+        Contact contact = new Contact(
+                "Aman",
+                "Verma",
+                "XYZ Street",
+                "Bhopal",
+                "MP",
+                "462001",
+                "8888888888",
+                "aman@gmail.com"
+        );
+
+        addressBookService.addContact(contact);
+
+        assertEquals(1, addressBookService.getContacts().size());
+        assertEquals("Aman", addressBookService.getContacts().get(0).getFirstName());
+    }
+    
 }
