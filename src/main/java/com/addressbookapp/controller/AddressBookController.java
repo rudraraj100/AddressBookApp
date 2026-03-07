@@ -31,5 +31,6 @@ public class AddressBookController {
     @ResponseStatus(HttpStatus.CREATED)
     public Contact addContact(@RequestBody Contact contact) {
         return addressBookService.addContact(contact);
+        
     }
 }
