@@ -21,6 +21,7 @@ public class AddressBook {
                 .anyMatch(contact -> contact.equals(newContact));
 
         if (exists) {
+            System.out.println("Duplicate contact found. Cannot add!");
             return false;
         }
 
