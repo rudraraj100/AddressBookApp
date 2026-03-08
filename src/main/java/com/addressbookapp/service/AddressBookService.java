@@ -1,51 +1,60 @@
 package com.addressbookapp.service;
 
-import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
+import com.addressbookapp.model.AddressBook;
 import com.addressbookapp.model.Contact;
 import org.springframework.stereotype.Service;
 
 @Service
 public class AddressBookService {
 
-    private final List<Contact> contactList = new ArrayList<>();
-    
-    
-    public List<Contact> getContactList() {
-        return Collections.unmodifiableList(contactList);
-    }
-    
-    
-    
-    public Contact addContact(Contact contact) {
-        contactList.add(contact);
-        return contact;
-    }
-    
-    public boolean editContact(String firstName, Contact updatedContact) {
+    private final Map<String, AddressBook> addressBookMap = new HashMap<>();
 
-        for (Contact contact : contactList) {
+    public boolean addAddressBook(String name) {
 
-            if (contact.getFirstName().equalsIgnoreCase(firstName)) {
-                contact.setAddress(updatedContact.getAddress());
-                contact.setCity(updatedContact.getCity());
-                contact.setState(updatedContact.getState());
-                contact.setZip(updatedContact.getZip());
-                contact.setPhoneNumber(updatedContact.getPhoneNumber());
-                contact.setEmail(updatedContact.getEmail());
-                return true;
-            }
+        if (addressBookMap.containsKey(name)) {
+            return false;
         }
-        return false;
-    }
-    
-    
-    
-    public boolean deleteContact(String firstName) {
 
-        return contactList.removeIf(contact ->
-                contact.getFirstName().equalsIgnoreCase(firstName));
+        addressBookMap.put(name, new AddressBook());
+        return true;
+    }
+
+    public AddressBook getAddressBook(String name) {
+        return addressBookMap.get(name);
+    }
+
+    public Set<String> getAddressBookNames() {
+        return Collections.unmodifiableSet(addressBookMap.keySet());
+    }
+
+    public Contact addContact(String addressBookName, Contact contact) {
+        AddressBook addressBook = addressBookMap.get(addressBookName);
+        return addressBook == null ? null : addressBook.addContact(contact);
+    }
+
+    public List<Contact> addContacts(String addressBookName, List<Contact> contacts) {
+        AddressBook addressBook = addressBookMap.get(addressBookName);
+        return addressBook == null ? null : addressBook.addContacts(contacts);
+    }
+
+    public List<Contact> getContacts(String addressBookName) {
+        AddressBook addressBook = addressBookMap.get(addressBookName);
+        return addressBook == null ? null : addressBook.getContactList();
+    }
+
+    public boolean editContact(String addressBookName, String firstName, Contact updatedContact) {
+        AddressBook addressBook = addressBookMap.get(addressBookName);
+        return addressBook != null && addressBook.editContact(firstName, updatedContact);
+    }
+
+    public boolean deleteContact(String addressBookName, String firstName) {
+        AddressBook addressBook = addressBookMap.get(addressBookName);
+        return addressBook != null && addressBook.deleteContact(firstName);
     }
 }
