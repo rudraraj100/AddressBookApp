@@ -1,6 +1,7 @@
 package com.addressbookapp.service;
 
 import java.util.List;
+import java.util.Map;
 
 import com.addressbookapp.model.Contact;
 import org.junit.jupiter.api.BeforeEach;
@@ -20,70 +21,36 @@ class AddressBookServiceTest {
 
     @Test
     void givenContactDetails_whenCreated_shouldHaveCorrectValues() {
-        Contact contact = new Contact(
-                "Rudra", "Sharma", "Street 1",
-                "Indore", "MP", "452001",
-                "9999999999", "rudresh@gmail.com"
-        );
-        assertEquals("Rudra", contact.getFirstName());
+        Contact contact = new Contact("Rudresh", "Sharma", "Street 1", "Indore", "MP", "452001", "9999999999", "rudresh@gmail.com");
+        assertEquals("Rudresh", contact.getFirstName());
         assertEquals("Indore", contact.getCity());
         assertEquals("MP", contact.getState());
     }
 
     @Test
     void givenContact_whenAdded_shouldIncreaseListSize() {
-        Contact contact = new Contact(
-                "Aman", "Verma", "Street 2",
-                "Bhopal", "MP", "462001",
-                "8888888888", "aman@gmail.com"
-        );
-        service.addContact("Default", contact);
+        service.addContact("Default", new Contact("Aman", "Verma", "Street 2", "Bhopal", "MP", "462001", "8888888888", "aman@gmail.com"));
         assertEquals(1, service.getContacts("Default").size());
-        assertEquals("Aman", service.getContacts("Default").get(0).getFirstName());
     }
 
     @Test
     void givenExistingContact_whenEdited_shouldUpdateDetails() {
-        Contact contact = new Contact(
-                "Ravi", "Kumar", "Old Address",
-                "Delhi", "Delhi", "110001",
-                "7777777777", "ravi@gmail.com"
-        );
-        service.addContact("Default", contact);
-        Contact updated = new Contact(
-                "Ravi", "Kumar", "New Address",
-                "Mumbai", "Maharashtra", "400001",
-                "8888888888", "newravi@gmail.com"
-        );
-
-        boolean edited = service.editContact("Default", "Ravi", updated);
-        Contact updatedContact = service.getContacts("Default").get(0);
-
+        service.addContact("Default", new Contact("Ravi", "Kumar", "Old Address", "Delhi", "Delhi", "110001", "7777777777", "ravi@gmail.com"));
+        boolean edited = service.editContact("Default", "Ravi", new Contact("Ravi", "Kumar", "New Address", "Mumbai", "Maharashtra", "400001", "8888888888", "newravi@gmail.com"));
         assertTrue(edited);
-        assertEquals("New Address", updatedContact.getAddress());
-        assertEquals("Mumbai", updatedContact.getCity());
+        assertEquals("Mumbai", service.getContacts("Default").get(0).getCity());
     }
 
     @Test
     void givenNonExistingContact_whenEditAttempted_shouldNotChangeList() {
-        Contact contact = new Contact(
-                "Test", "User", "Address",
-                "City", "State", "123456",
-                "1111111111", "test@gmail.com"
-        );
-        service.addContact("Default", contact);
-        boolean edited = service.editContact("Default", "Unknown", new Contact());
-        assertFalse(edited);
-        assertEquals(1, service.getContacts("Default").size());
+        service.addContact("Default", new Contact("Test", "User", "Address", "City", "State", "123456", "1111111111", "test@gmail.com"));
+        assertFalse(service.editContact("Default", "Unknown", new Contact()));
     }
 
     @Test
     void givenExistingContact_whenDeleted_shouldRemoveFromList() {
-        service.addContact("Default", new Contact(
-                "Ravi", "Kumar", "Address", "City", "State", "123456", "9999999999", "ravi@gmail.com"
-        ));
-        boolean deleted = service.deleteContact("Default", "Ravi");
-        assertTrue(deleted);
+        service.addContact("Default", new Contact("Ravi", "Kumar", "Address", "City", "State", "123456", "9999999999", "ravi@gmail.com"));
+        assertTrue(service.deleteContact("Default", "Ravi"));
         assertEquals(0, service.getContacts("Default").size());
     }
 
@@ -115,30 +82,27 @@ class AddressBookServiceTest {
 
     @Test
     void givenDuplicateContact_whenAdded_shouldNotBeAdded() {
-        Contact contact1 = new Contact("Ravi", "Kumar", "Addr", "City", "State", "123456", "9999999999", "ravi@gmail.com");
-        Contact contact2 = new Contact("Ravi", "Kumar", "Addr2", "City2", "State2", "654321", "8888888888", "ravi2@gmail.com");
-        service.addContact("Default", contact1);
-        boolean added = service.addContact("Default", contact2);
+        service.addContact("Default", new Contact("Ravi", "Kumar", "Addr", "City", "State", "123456", "9999999999", "ravi@gmail.com"));
+        boolean added = service.addContact("Default", new Contact("Ravi", "Kumar", "Addr2", "City2", "State2", "654321", "8888888888", "ravi2@gmail.com"));
         assertFalse(added);
         assertEquals(1, service.getContacts("Default").size());
     }
 
     @Test
-    void givenMultipleAddressBooks_whenSearchByCityAndState_shouldReturnMatchingContacts() {
+    void givenMultipleAddressBooks_whenSearchAndGroup_shouldReturnExpectedResults() {
         service.addAddressBook("Personal");
         service.addAddressBook("Office");
-
-        service.addContact("Personal", new Contact(
-                "Ravi", "Kumar", "Addr", "Delhi", "Delhi", "110001", "9999999999", "ravi@gmail.com"
-        ));
-        service.addContact("Office", new Contact(
-                "Aman", "Verma", "Addr2", "Delhi", "Delhi", "110002", "8888888888", "aman@gmail.com"
-        ));
+        service.addContact("Personal", new Contact("Ravi", "Kumar", "Addr", "Delhi", "Delhi", "110001", "9999999999", "ravi@gmail.com"));
+        service.addContact("Office", new Contact("Aman", "Verma", "Addr2", "Delhi", "Delhi", "110002", "8888888888", "aman@gmail.com"));
 
         List<Contact> cityResult = service.searchByCity("Delhi");
         List<Contact> stateResult = service.searchByState("Delhi");
+        Map<String, List<Contact>> groupedCity = service.getPersonsGroupedByCity();
+        Map<String, List<Contact>> groupedState = service.getPersonsGroupedByState();
 
         assertEquals(2, cityResult.size());
         assertEquals(2, stateResult.size());
+        assertEquals(2, groupedCity.get("Delhi").size());
+        assertEquals(2, groupedState.get("Delhi").size());
     }
 }

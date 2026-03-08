@@ -3,6 +3,7 @@ package com.addressbookapp.controller;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.Map;
 
 import com.addressbookapp.model.Contact;
@@ -17,19 +18,30 @@ class AddressBookControllerTest {
     private AddressBookController controller;
 
     @Test
-    void shouldRejectDuplicateContactInSameAddressBook() {
+    void shouldSupportUc8AndUc9Views() {
         controller.addAddressBook("Personal");
+        controller.addAddressBook("Office");
 
-        Map<String, String> first = controller.addContact("Personal", new Contact(
+        controller.addContact("Personal", new Contact(
                 "Ravi", "Kumar", "Addr1", "Delhi", "Delhi", "110001", "9999999999", "ravi@gmail.com"
         ));
-        Map<String, String> duplicate = controller.addContact("Personal", new Contact(
-                "Ravi", "Kumar", "Addr2", "Pune", "MH", "411001", "8888888888", "ravi2@gmail.com"
+        controller.addContact("Office", new Contact(
+                "Aman", "Verma", "Addr2", "Delhi", "Delhi", "110002", "8888888888", "aman@gmail.com"
         ));
 
-        assertEquals("Contact added successfully", first.get("message"));
-        assertEquals("Duplicate contact found or Address Book not found", duplicate.get("message"));
-        assertEquals(1, controller.getContacts("Personal").size());
+        List<Contact> byCity = controller.searchContacts("Delhi", null);
+        List<Contact> byState = controller.searchContacts(null, "Delhi");
+        Map<String, List<Contact>> groupedCity = controller.viewByCity();
+        Map<String, List<Contact>> groupedState = controller.viewByState();
+        Map<String, Long> cityCount = controller.countByCity();
+        Map<String, Long> stateCount = controller.countByState();
+
+        assertEquals(2, byCity.size());
+        assertEquals(2, byState.size());
+        assertEquals(2, groupedCity.get("Delhi").size());
+        assertEquals(2, groupedState.get("Delhi").size());
+        assertEquals(2L, cityCount.get("Delhi"));
+        assertEquals(2L, stateCount.get("Delhi"));
         assertTrue(controller.getAddressBooks().contains("Personal"));
     }
 }
