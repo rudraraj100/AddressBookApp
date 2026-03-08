@@ -24,7 +24,7 @@ public class AddressBookService {
         return contact;
     }
     
-    public boolean editContacts(String firstName, Contact updatedContact) {
+    public boolean editContact(String firstName, Contact updatedContact) {
 
         for (Contact contact : contactList) {
 
@@ -43,7 +43,7 @@ public class AddressBookService {
     
     
     
-    public boolean deleteContacts(String firstName) {
+    public boolean deleteContact(String firstName) {
 
         return contactList.removeIf(contact ->
                 contact.getFirstName().equalsIgnoreCase(firstName));

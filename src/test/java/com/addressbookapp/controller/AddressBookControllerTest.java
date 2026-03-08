@@ -1,51 +1,48 @@
 package com.addressbookapp.controller;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Map;
 
 import com.addressbookapp.model.Contact;
-import org.springframework.stereotype.Service;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
-@Service
-public class AddressBookControllerTest {
+@SpringBootTest
+class AddressBookControllerTest {
 
-    private final List<Contact> contactList = new ArrayList<>();
-    
-    
-    public List<Contact> getContactList() {
-        return Collections.unmodifiableList(contactList);
-    }
-    
-    
-    
-    public Contact addContact(Contact contact) {
-        contactList.add(contact);
-        return contact;
-    }
-    
-    public boolean editContact(String firstName, Contact updatedContact) {
+    @Autowired
+    private AddressBookController controller;
 
-        for (Contact contact : contactList) {
+    @Test
+    void shouldAddEditAndDeleteContact() {
+        controller.addContact(new Contact(
+                "Aman",
+                "Verma",
+                "Street 2",
+                "Bhopal",
+                "MP",
+                "462001",
+                "8888888888",
+                "aman@gmail.com"
+        ));
 
-            if (contact.getFirstName().equalsIgnoreCase(firstName)) {
-                contact.setAddress(updatedContact.getAddress());
-                contact.setCity(updatedContact.getCity());
-                contact.setState(updatedContact.getState());
-                contact.setZip(updatedContact.getZip());
-                contact.setPhoneNumber(updatedContact.getPhoneNumber());
-                contact.setEmail(updatedContact.getEmail());
-                return true;
-            }
-        }
-        return false;
-    }
-    
-    
-    
-    public boolean deleteContact(String firstName) {
+        Map<String, String> editResponse = controller.editContact("Aman", new Contact(
+                "Aman",
+                "Verma",
+                "New Street",
+                "Indore",
+                "MP",
+                "452001",
+                "7777777777",
+                "newaman@gmail.com"
+        ));
+        Map<String, String> deleteResponse = controller.deleteContact("Aman");
 
-        return contactList.removeIf(contact ->
-                contact.getFirstName().equalsIgnoreCase(firstName));
+        assertEquals("Contact updated successfully", editResponse.get("message"));
+        assertEquals("Contact deleted successfully", deleteResponse.get("message"));
+        assertTrue(controller.getAllContacts().isEmpty());
     }
 }

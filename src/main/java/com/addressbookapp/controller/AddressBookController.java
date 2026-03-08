@@ -40,7 +40,7 @@ public class AddressBookController {
     @PutMapping("/{firstName}")
     public Map<String, String> editContact(@PathVariable String firstName,
                                            @RequestBody Contact updatedContact) {
-        boolean updated = addressBookService.editContacts(firstName, updatedContact);
+        boolean updated = addressBookService.editContact(firstName, updatedContact);
         return updated
                 ? Map.of("message", "Contact updated successfully")
                 : Map.of("message", "Contact not found");
@@ -48,7 +48,7 @@ public class AddressBookController {
 
     @DeleteMapping("/{firstName}")
     public Map<String, String> deleteContact(@PathVariable String firstName) {
-        boolean deleted = addressBookService.deleteContacts(firstName);
+        boolean deleted = addressBookService.deleteContact(firstName);
         return deleted
                 ? Map.of("message", "Contact deleted successfully")
                 : Map.of("message", "Contact not found");
