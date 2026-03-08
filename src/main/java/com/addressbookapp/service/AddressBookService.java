@@ -33,14 +33,14 @@ public class AddressBookService {
         return Collections.unmodifiableSet(addressBookMap.keySet());
     }
 
-    public Contact addContact(String addressBookName, Contact contact) {
+    public boolean addContact(String addressBookName, Contact contact) {
         AddressBook addressBook = addressBookMap.get(addressBookName);
-        return addressBook == null ? null : addressBook.addContact(contact);
+        return addressBook != null && addressBook.addContact(contact);
     }
 
-    public List<Contact> addContacts(String addressBookName, List<Contact> contacts) {
+    public int addContacts(String addressBookName, List<Contact> contacts) {
         AddressBook addressBook = addressBookMap.get(addressBookName);
-        return addressBook == null ? null : addressBook.addContacts(contacts);
+        return addressBook == null ? -1 : addressBook.addContacts(contacts);
     }
 
     public List<Contact> getContacts(String addressBookName) {

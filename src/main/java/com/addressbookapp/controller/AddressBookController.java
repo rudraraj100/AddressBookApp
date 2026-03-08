@@ -48,20 +48,20 @@ public class AddressBookController {
 
     @PostMapping("/{name}/contacts")
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String, Object> addContact(@PathVariable String name, @RequestBody Contact contact) {
-        Contact created = addressBookService.addContact(name, contact);
-        return created == null
-                ? Map.of("message", "Address Book not found")
-                : Map.of("message", "Contact added successfully", "contact", created);
+    public Map<String, String> addContact(@PathVariable String name, @RequestBody Contact contact) {
+        boolean added = addressBookService.addContact(name, contact);
+        return added
+                ? Map.of("message", "Contact added successfully")
+                : Map.of("message", "Duplicate contact found or Address Book not found");
     }
 
     @PostMapping("/{name}/contacts/bulk")
     @ResponseStatus(HttpStatus.CREATED)
-    public Map<String, Object> addContacts(@PathVariable String name, @RequestBody List<Contact> contacts) {
-        List<Contact> created = addressBookService.addContacts(name, contacts);
-        return created == null
+    public Map<String, String> addContacts(@PathVariable String name, @RequestBody List<Contact> contacts) {
+        int addedCount = addressBookService.addContacts(name, contacts);
+        return addedCount < 0
                 ? Map.of("message", "Address Book not found")
-                : Map.of("message", "Contacts added successfully", "contacts", created);
+                : Map.of("message", "Contacts processed", "addedCount", String.valueOf(addedCount));
     }
 
     @PutMapping("/{name}/contacts/{firstName}")

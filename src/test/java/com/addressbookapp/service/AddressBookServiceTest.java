@@ -1,11 +1,11 @@
 package com.addressbookapp.service;
 
-import java.util.List;
-
-import com.addressbookapp.model.Contact;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
+import com.addressbookapp.model.Contact;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AddressBookServiceTest {
@@ -18,9 +18,7 @@ class AddressBookServiceTest {
         service.addAddressBook("Default");
     }
 
-    // =========================
-    // UC1 - Create Contact
-    // =========================
+
     @Test
     void givenContactDetails_whenCreated_shouldHaveCorrectValues() {
 
@@ -40,9 +38,7 @@ class AddressBookServiceTest {
         assertEquals("MP", contact.getState());
     }
 
-    // =========================
-    // UC2 - Add Contact
-    // =========================
+
     @Test
     void givenContact_whenAdded_shouldIncreaseListSize() {
 
@@ -64,9 +60,6 @@ class AddressBookServiceTest {
                 service.getContacts("Default").get(0).getFirstName());
     }
 
-    // =========================
-    // UC3 - Edit Existing Contact
-    // =========================
     @Test
     void givenExistingContact_whenEdited_shouldUpdateDetails() {
 
@@ -99,9 +92,6 @@ class AddressBookServiceTest {
         assertEquals("newravi@gmail.com", updatedContact.getEmail());
     }
 
-    // =========================
-    // UC3 - Edit Non Existing Contact
-    // =========================
     @Test
     void givenNonExistingContact_whenEditAttempted_shouldNotChangeList() {
 
@@ -132,8 +122,7 @@ class AddressBookServiceTest {
     }
     
     
-    // UC -4 TEST CASES
-    
+   
     @Test
     void givenExistingContact_whenDeleted_shouldRemoveFromList() {
 
@@ -164,12 +153,7 @@ class AddressBookServiceTest {
         assertFalse(deleted);
     }
     
-    
-    
-    // =======================================
-    // 				UC-5
-    // =========== ============================
-    
+
     @Test
     void givenMultipleContacts_whenAdded_shouldStoreAll() {
 
@@ -190,11 +174,6 @@ class AddressBookServiceTest {
         assertEquals(2, service.getContacts("Default").size());
     }
     
-    
-    /* =====================================
-     * 			UC - 6
-     * ====================================
-     */
     		
     
     @Test
@@ -215,4 +194,29 @@ class AddressBookServiceTest {
         assertFalse(addedAgain);
     }
     
+    
+   
+    
+    @Test
+    void givenDuplicateContact_whenAdded_shouldNotBeAdded() {
+
+        Contact contact1 = new Contact(
+                "Ravi", "Kumar", "Addr",
+                "City", "State", "123456",
+                "9999999999", "ravi@gmail.com"
+        );
+
+        Contact contact2 = new Contact(
+                "Ravi", "Kumar", "Addr2",
+                "City2", "State2", "654321",
+                "8888888888", "ravi2@gmail.com"
+        );
+
+        service.addContact("Default", contact1);
+        boolean added = service.addContact("Default", contact2);
+
+        assertFalse(added);
+        assertEquals(1, service.getContacts("Default").size());
+    }
+
 }

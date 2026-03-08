@@ -15,14 +15,27 @@ public class AddressBook {
     
     
     
-    public Contact addContact(Contact contact) {
-        contactList.add(contact);
-        return contact;
+    public boolean addContact(Contact newContact) {
+
+        boolean exists = contactList.stream()
+                .anyMatch(contact -> contact.equals(newContact));
+
+        if (exists) {
+            return false;
+        }
+
+        contactList.add(newContact);
+        return true;
     }
 
-    public List<Contact> addContacts(List<Contact> contacts) {
-        contactList.addAll(contacts);
-        return contacts;
+    public int addContacts(List<Contact> contacts) {
+        int addedCount = 0;
+        for (Contact contact : contacts) {
+            if (addContact(contact)) {
+                addedCount++;
+            }
+        }
+        return addedCount;
     }
     
     public boolean editContact(String firstName, Contact updatedContact) {
