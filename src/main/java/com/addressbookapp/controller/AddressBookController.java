@@ -37,6 +37,12 @@ public class AddressBookController {
         return addressBookService.addContact(contact);
     }
 
+    @PostMapping("/bulk")
+    @ResponseStatus(HttpStatus.CREATED)
+    public List<Contact> addContacts(@RequestBody List<Contact> contacts) {
+        return addressBookService.addContacts(contacts);
+    }
+
     @PutMapping("/{firstName}")
     public Map<String, String> editContact(@PathVariable String firstName,
                                            @RequestBody Contact updatedContact) {

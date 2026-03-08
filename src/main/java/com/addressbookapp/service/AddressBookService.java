@@ -23,6 +23,11 @@ public class AddressBookService {
         contactList.add(contact);
         return contact;
     }
+
+    public List<Contact> addContacts(List<Contact> contacts) {
+        contactList.addAll(contacts);
+        return contacts;
+    }
     
     public boolean editContact(String firstName, Contact updatedContact) {
 
