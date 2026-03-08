@@ -25,6 +25,22 @@ public class AddressBookService {
         return true;
     }
 
+    public List<Contact> searchByCity(String city) {
+
+        return addressBookMap.values().stream()
+                .flatMap(addressBook -> addressBook.getContactList().stream())
+                .filter(contact -> contact.getCity().equalsIgnoreCase(city))
+                .toList();
+    }
+    
+    public List<Contact> searchByState(String state) {
+
+        return addressBookMap.values().stream()
+                .flatMap(addressBook -> addressBook.getContactList().stream())
+                .filter(contact -> contact.getState().equalsIgnoreCase(state))
+                .toList();
+    }
+
     public AddressBook getAddressBook(String name) {
         return addressBookMap.get(name);
     }
